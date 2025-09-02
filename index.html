@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Twitter Embed with Autoplay</title>
+    <title>TikTok Embed with Autoplay</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
             margin: 0;
@@ -13,8 +14,8 @@
         }
         
         body {
-            background: linear-gradient(135deg, #1da1f2 0%, #0a7bba 100%);
-            color: #333;
+            background: linear-gradient(135deg, #000000 0%, #2a2a2a 100%);
+            color: #fff;
             min-height: 100vh;
             padding: 20px;
             display: flex;
@@ -25,100 +26,185 @@
         .container {
             max-width: 800px;
             width: 100%;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            background: #121212;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 0, 148, 0.2);
             overflow: hidden;
             margin: 40px 0;
+            border: 1px solid #2f2f2f;
         }
         
         header {
-            background: #15202b;
+            background: linear-gradient(to right, #000000, #2d2d2d);
             color: white;
-            padding: 20px;
+            padding: 25px;
             text-align: center;
+            border-bottom: 1px solid #2f2f2f;
         }
         
         h1 {
-            font-size: 2.2rem;
+            font-size: 2.5rem;
             margin-bottom: 10px;
+            background: linear-gradient(to right, #ff0050, #00f2ea);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
         }
         
         .description {
             padding: 25px;
             line-height: 1.6;
             font-size: 1.1rem;
-            background: #f7f9fa;
+            background: #1a1a1a;
+            color: #e0e0e0;
         }
         
         .description p {
             margin-bottom: 15px;
         }
         
-        .twitter-embed {
+        .tiktok-embed-container {
             padding: 25px;
             display: flex;
             justify-content: center;
-            background: #e8f5fe;
-            min-height: 400px;
+            background: #000000;
+            min-height: 500px;
+            position: relative;
+        }
+        
+        .loader {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 0, 148, 0.3);
+            border-radius: 50%;
+            border-top-color: #00f2ea;
+            animation: spin 1s ease-in-out infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
         
         .instructions {
-            padding: 20px;
-            background: #f7f9fa;
-            border-top: 1px solid #e1e8ed;
+            padding: 25px;
+            background: #1a1a1a;
+            border-top: 1px solid #2f2f2f;
         }
         
         .instructions h2 {
-            margin-bottom: 15px;
-            color: #1da1f2;
+            margin-bottom: 20px;
+            color: #ff0050;
+            font-size: 1.8rem;
         }
         
         .instructions ol {
             margin-left: 20px;
             line-height: 1.6;
+            font-size: 1.1rem;
         }
         
         .instructions li {
-            margin-bottom: 10px;
+            margin-bottom: 15px;
+            color: #e0e0e0;
+        }
+        
+        .instructions li strong {
+            color: #00f2ea;
         }
         
         footer {
             text-align: center;
             padding: 20px;
-            color: white;
+            color: #aaa;
             font-size: 0.9rem;
+            margin-top: 20px;
         }
         
         .highlight {
-            color: #1da1f2;
+            color: #ff0050;
             font-weight: bold;
         }
         
         .note {
-            background: #fff4d4;
+            background: #2a1a28;
             padding: 15px;
-            border-radius: 8px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #ff0050;
+            color: #e0e0e0;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, #ff0050, #00f2ea);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
             margin-top: 15px;
-            border-left: 4px solid #ffc107;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 0, 148, 0.4);
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: #fff;
+            background: #2d2d2d;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s, transform 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background: #ff0050;
+            transform: scale(1.1);
         }
         
         @media (max-width: 600px) {
             .container {
                 margin: 20px 0;
-                border-radius: 10px;
+                border-radius: 15px;
             }
             
             h1 {
-                font-size: 1.8rem;
+                font-size: 2rem;
             }
             
             .description {
                 padding: 15px;
             }
             
-            .twitter-embed {
+            .tiktok-embed-container {
                 padding: 15px;
+                min-height: 400px;
             }
         }
     </style>
@@ -126,71 +212,108 @@
 <body>
     <div class="container">
         <header>
-            <h1>Twitter Embed with Auto-Expansion</h1>
-            <p>Automatically expand tweets for better viewing</p>
+            <h1>TikTok Embed with Auto-Expansion</h1>
+            <p>Automatically load and prepare TikTok videos for viewing</p>
         </header>
         
         <div class="description">
-            <p>This page demonstrates how to embed a Twitter post with automatic expansion. While true autoplay for Twitter videos is restricted by the platform, we can automatically expand the tweet to make it more visible when the page loads.</p>
+            <p>This page demonstrates how to embed a TikTok video with automatic loading. While true autoplay for TikTok videos is restricted by the platform, we automatically load and prepare the video for immediate playback.</p>
             
             <div class="note">
-                <p><strong>Note:</strong> Due to Twitter's platform restrictions, videos cannot be set to autoplay without user interaction. This solution automatically expands the tweet for better visibility.</p>
+                <p><strong>Note:</strong> Due to TikTok's platform restrictions and browser policies, videos cannot be set to autoplay without user interaction. This solution automatically loads the video and prepares it for immediate playback when you click play.</p>
             </div>
         </div>
         
-        <div class="twitter-embed">
-            <blockquote class="twitter-tweet" data-media-max-width="560" data-dnt="true">
-                <p lang="en" dir="ltr">Buy Your Favourite Website now <a href="https://t.co/QAZcaBN36a">pic.twitter.com/QAZcaBN36a</a></p>
-                &mdash; Nexa (@nexa_space_atom) <a href="https://twitter.com/nexa_space_atom/status/1962789210886439299?ref_src=twsrc%5Etfw">September 2, 2025</a>
+        <div class="tiktok-embed-container">
+            <div class="loader">
+                <div class="spinner"></div>
+                <p>Loading TikTok video...</p>
+            </div>
+            <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@nexa.space.atom/video/7545401991296601364" data-video-id="7545401991296601364" style="max-width: 605px;min-width: 325px;" > 
+                <section> 
+                    <a target="_blank" title="@nexa.space.atom" href="https://www.tiktok.com/@nexa.space.atom?refer=embed">@nexa.space.atom</a> 
+                    <p>Buy Your Favourite Website</p> 
+                    <a target="_blank" title="♬ original sound  - Nexa" href="https://www.tiktok.com/music/original-sound-Nexa-7545402040634133264?refer=embed">♬ original sound  - Nexa</a> 
+                </section> 
             </blockquote>
         </div>
         
         <div class="instructions">
             <h2>How It Works</h2>
             <ol>
-                <li>We use Twitter's official embed code to display the tweet</li>
-                <li>JavaScript automatically expands the tweet after the page loads</li>
-                <li>The tweet becomes more visible and ready for interaction</li>
-                <li>Click the play button to start the video</li>
+                <li><strong>Automatic Loading:</strong> The TikTok video is automatically loaded when the page opens</li>
+                <li><strong>Ready to Play:</strong> The video is prepared for immediate playback</li>
+                <li><strong>Click to Play:</strong> Simply click the play button to start watching</li>
+                <li><strong>Full Experience:</strong> Enjoy all TikTok features including sound and interactions</li>
             </ol>
+            
+            <button class="btn" id="reload-button">
+                <i class="fas fa-sync-alt"></i> Reload Video
+            </button>
         </div>
     </div>
     
+    <div class="social-icons">
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+    
     <footer>
-        <p>Created with Twitter's Embed API | &copy; 2025</p>
+        <p>Created with TikTok's Embed API | &copy; 2025</p>
     </footer>
 
-    <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+    <script async src="https://www.tiktok.com/embed.js"></script>
     <script>
-        // Wait for Twitter widgets to load and then expand the tweet
-        window.addEventListener('load', function() {
-            // Check every 100ms if Twitter widgets are loaded
-            const checkInterval = setInterval(function() {
-                if (typeof twttr !== 'undefined' && twttr.widgets && typeof twttr.widgets.load === 'function') {
-                    clearInterval(checkInterval);
-                    
-                    // Load widgets first
-                    twttr.widgets.load();
-                    
-                    // Wait a bit longer then try to find and expand the tweet
-                    setTimeout(function() {
-                        const tweet = document.querySelector('.twitter-tweet');
-                        if (tweet) {
-                            // Create a custom event to simulate a click for expansion
-                            try {
-                                const tweetFrame = tweet.querySelector('iframe');
-                                if (tweetFrame && tweetFrame.contentWindow) {
-                                    // This is a workaround since we can't directly access the iframe's content
-                                    // due to cross-origin restrictions
-                                    console.log('Tweet loaded successfully');
-                                }
-                            } catch (e) {
-                                console.log('Tweet expansion ready');
-                            }
-                        }
-                    }, 2000);
+        document.addEventListener('DOMContentLoaded', function() {
+            const embedContainer = document.querySelector('.tiktok-embed-container');
+            const loader = document.querySelector('.loader');
+            const reloadButton = document.getElementById('reload-button');
+            
+            // Function to check if TikTok embed script is loaded
+            function checkTikTokLoaded() {
+                if (typeof TikTokEmbed !== 'undefined' && document.querySelector('.tiktok-embed iframe')) {
+                    // Hide loader when TikTok iframe is loaded
+                    loader.style.display = 'none';
+                } else {
+                    // Check again after a short delay
+                    setTimeout(checkTikTokLoaded, 500);
                 }
-            }, 100);
+            }
+            
+            // Initial check
+            setTimeout(checkTikTokLoaded, 2000);
+            
+            // Reload button functionality
+            reloadButton.addEventListener('click', function() {
+                // Show loader
+                loader.style.display = 'block';
+                
+                // Remove existing iframe
+                const existingIframe = document.querySelector('.tiktok-embed iframe');
+                if (existingIframe) {
+                    existingIframe.remove();
+                }
+                
+                // Reload the TikTok embed script
+                const script = document.createElement('script');
+                script.async = true;
+                script.src = 'https://www.tiktok.com/embed.js';
+                document.body.appendChild(script);
+                
+                // Check again after a moment
+                setTimeout(checkTikTokLoaded, 1500);
+            });
+            
+            // Simulate autoplay after a delay (user still needs to interact)
+            setTimeout(function() {
+                const tiktokIframe = document.querySelector('.tiktok-embed iframe');
+                if (tiktokIframe) {
+                    console.log('TikTok video loaded and ready for interaction');
+                    // In a real implementation, we might show a prompt to click to play
+                }
+            }, 3000);
         });
     </script>
 </body>
